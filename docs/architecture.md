@@ -56,8 +56,9 @@ added through code review.
 
 ## Slack
 
-- **Watch mode:** in channels it hears every message. Set `trigger_mode="mention"` in
-  `channels/slack.py` to answer only mentions.
+- **Thread mode:** in channels an @mention starts a run, then it reads every later reply in
+  that thread. Set `trigger_mode` in `channels/slack.py` to `"all"` to hear every channel
+  message, or `"mention"` for mentions only.
 - **Reactions:** each message gets an emoji a small, fast model picks (Haiku by default;
   set `REACTION_MODEL` to change it), 👀 if unsure. It runs alongside the reply, so it never
   slows it down. Change the prompt in `channels/slack.py`, or pass `reactions=False` to

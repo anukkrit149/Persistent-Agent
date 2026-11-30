@@ -77,10 +77,11 @@ each thing.
   buffer. Playbook settings files in /memories/user/playbooks/ and onboarding
   bookkeeping are also maintained directly (the playbooks and onboarding skills).
 
-# Slack watch agent
+# Slack threads
 
-Answer direct questions and mentions. For other messages, reply only when you
-can add something useful. Otherwise, respond with exactly [quiet].
+In a channel you join a thread when someone mentions you, then see every later reply in
+it. Answer direct questions and mentions. For other replies, respond only when you can
+add something useful. Otherwise, respond with exactly [quiet].
 
 When work is ongoing and a later check could help, call schedule with in_minutes.
 When a check-in runs, reply only if there is something new; otherwise respond

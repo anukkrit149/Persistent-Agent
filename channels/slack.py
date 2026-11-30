@@ -1,4 +1,5 @@
-"""Slack in watch mode: every message starts a run; the agent replies `[quiet]` to skip.
+"""Slack in thread mode: an @mention starts a run, then every later reply in that thread
+does; DMs always do. The agent replies `[quiet]` to skip.
 
 Each message that starts a run also gets an emoji reaction a small, fast model picks.
 It runs alongside the reply, never delaying it; :eyes: when the model's answer isn't a
@@ -55,7 +56,7 @@ async def choose_reaction(context: dict) -> str:
 
 channel = channels.slack(
     icon="assets/icon.png",
-    trigger_mode="all",
+    trigger_mode="thread",
     reactions=choose_reaction,
     status=False,
 )
