@@ -15,7 +15,6 @@ from heartbeat import HEARTBEAT
 from middleware.per_user_schedules import PerUserSchedulesMiddleware
 from slack_conversation import install
 from tools.connect import connect_apps
-from tools.reset import clear_me
 from tools.schedules import cancel_schedule, list_schedules, schedule
 
 # Read at import: the async factory can't block on file reads.
@@ -37,7 +36,6 @@ async def agent(runtime: ManagedServerRuntime):
             schedule,
             list_schedules,
             cancel_schedule,
-            clear_me,
             connect_apps,
         ],
         subagents=[
