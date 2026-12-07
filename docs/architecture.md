@@ -89,7 +89,7 @@ with the conversation so far.
 | [`middleware/per_user_schedules.py`](../middleware/per_user_schedules.py) | Gives each person their own schedules on their DM. |
 | [`slack_conversation.py`](../slack_conversation.py) | Continuous DMs and browser and connect-app links in Slack. |
 | [`skills/`](../skills/) | Onboarding, goals, dreaming and the three playbooks. |
-| [`tools/`](../tools/) | Scheduling, `!clear`, schedule ownership and the Tool Gateway. |
+| [`tools/`](../tools/) | Scheduling, schedule ownership and the Tool Gateway. |
 | [`channels/slack.py`](../channels/slack.py) | The Slack bot, its emoji reactions and its icon (`channels/assets/icon.png`, 512×512). |
 | [`memory.py`](../memory.py) | Personal memory, mounted only in one-on-one conversations. |
 | [`browser.py`](../browser.py) | A browser per person. |
@@ -129,8 +129,3 @@ They run offline, with no keys.
   agent's `name` in `agent.py`. Deploy with the name the app was created with, or recreate the
   Slack app.
 - **`Slack channel icon must be 512x512px`:** resize `channels/assets/icon.png`.
-
-## Security notes
-
-- `!clear` uses the pinned SDK's private memory backend and isn't transactional with other
-  running conversations, which can write new memory after the reset.
